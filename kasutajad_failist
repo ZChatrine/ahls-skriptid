@@ -1,0 +1,12 @@
+#!/bin/bash
+
+fail=$1 
+
+if [ ! -f "$fail" ]; then 
+echo "Faili ei leitud!"
+    exit 1
+fi
+
+while read nimi; do
+    ./lisa_user "$nimi"
+done < "$fail"
