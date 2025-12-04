@@ -1,0 +1,15 @@
+#!/bin/bash
+
+kasutaja=$1
+
+#Kontroll, et kasutajanimi antud
+if [ -z "$Kasutaja" ]; then
+	echo "Kasuta: ./lisa_user <kasutajanimi>"
+	exit 1
+fi
+
+#Kasutaja loomine koos kodukataloogiga
+useradd -m "$kasutaja"
+
+#Tagasiside
+echo useradd "Lisatud kasutaja: $kasutaja"

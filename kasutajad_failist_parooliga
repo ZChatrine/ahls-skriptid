@@ -1,0 +1,15 @@
+fail=$1
+if [ ! -f "$fail" ]; then
+    echo "Faili ei leitud!"
+    exit 1
+fi
+while IFS=":" read nimi parool; do
+    [ -z "$nimi" ] && continue
+    # Kontrolli, kas kasutaja juba olemas
+    if id "$nimi" &>/dev/null; then
+        echo "Kasutaja $nimi juba olemas, vahele jätmine."
+        continue
+    fi
+    useradd -m -p "$(openssl passwd -1 "$parool")" "$nimi"
+    echo "Lisatud kasutaja: $nimi"
+done < "$fail"

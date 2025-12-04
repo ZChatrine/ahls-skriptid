@@ -1,0 +1,20 @@
+#!/bin/bash
+
+fail_kasutajad=$1
+fail_paroolid=$2
+
+if [ ! -f "$fail_kasutajad" ] || [ ! -f "$fail_paroolid" ]; then
+    echo "Failid puuduvad!"
+    exit 1
+fi
+
+paste -d ":" "$fail_kasutajad" "$fail_paroolid" | while IFS=":" read nimi parool; do
+    [ -z "$nimi" ] && continue
+    # Kontrolli, kas kasutaja juba olemas
+    if id "$nimi" &>/dev/null; then
+        echo "Kasutaja $nimi juba olemas, vahele jätmine."
+        continue
+    fi
+    useradd -m -p "$(openssl passwd -1 "$parool")" "$nimi"
+    echo "Lisatud kasutaja: $nimi"
+done
